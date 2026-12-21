@@ -78,10 +78,11 @@ claude_code = ["claude-agent-sdk", "aiohttp", "hydra-core", "prometheus-client",
 [project.scripts]
 pear-station = "pear.deploy.station.cli:main"
 
-# vLLM loads these first in each of its processes: the model of the rollout kernels rollout.kernels names, registered
-# before vLLM resolves it
+# vLLM loads these in each process: the rollout model before vLLM resolves it, and the deploy server's prefix cache
+# fix before the engine core hashes a request
 [project.entry-points."vllm.general_plugins"]
 pear_qwen3_5_kernels = "pear.models.qwen3_5.rollout.rollout_kernels:Qwen3_5RolloutKernels.register"
+pear_deploy_prefix_cache = "pear.deploy.server.prefix_cache:MultimodalBlockHash.install"
 
 [tool.setuptools.packages.find]
 include = ["pear*"]
